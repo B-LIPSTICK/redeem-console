@@ -112,3 +112,9 @@ python myasus_dashboard.py --port 8765
 ## 友链
 
 - [LINUX DO](https://linux.do/)：开放的开发者社区，本项目在此发布与交流。
+
+## 实验：直连 CommonRedeem（当前分支 `feat/direct-common-redeem`）
+
+`common_redeem_probe.py` 直接请求 ASUS `/api/Redemption/Event/Redeem`，不驱动 MyASUS UI、不抢占键鼠，作为无头内测方向独立维护。默认 dry-run，只有加 `--confirm` 才会实际提交；需要 `kv_extract.json` 里的 `commonredeem_rsa`。
+
+实测注意：它仍然要过 `MemberToken`，账号/出口级 429 时同样会失败；后续迭代重点为复用有效 `MemberToken`、自动读取最新 `SSO_*.log` 与接入 `Retry-After` 冷却。
